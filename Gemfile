@@ -49,6 +49,7 @@ group :development, :test do
   gem 'cucumber-rails', '~> 3.0', require: false
   gem 'database_cleaner'
   gem 'launchy'
+  gem 'letter_opener'
 end
 
 group :development do
