@@ -25,7 +25,7 @@ class OwnersController < ApplicationController
 
   def create
     @owner = Owner.new(owner_params)
-    # @owner.build_user(user_params)
+    @owner.user.role = "owner" if @owner.user
     if @owner.save
       flash[:notice] = "Successfully created #{@owner.proper_name}."
       redirect_to owner_path(@owner) 
@@ -60,9 +60,4 @@ class OwnersController < ApplicationController
     def owner_params
       params.require(:owner).permit(:first_name, :last_name, :street, :city, :state, :zip, :phone, :email, :active, user_attributes: [:username, :password, :password_confirmation])
     end
-
-    def user_params      
-      params.require(:owner).permit(:first_name, :last_name, :active, :username, :password, :password_confirmation)
-    end
-
 end
