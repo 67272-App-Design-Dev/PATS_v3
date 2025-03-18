@@ -11,7 +11,8 @@ class Owner < ApplicationRecord
   has_many :pets # :dependent => :destroy  (:nullify option will break link, but leaves orphan records)
   has_many :visits, through: :pets
   # has_many :notes, as: :notable
-  belongs_to :user
+  belongs_to :user, :dependent => :destroy
+  accepts_nested_attributes_for :user, allow_destroy: true, reject_if: lambda { |user| user[:username].blank? }
   
   
   # Scopes

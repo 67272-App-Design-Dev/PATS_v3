@@ -17,6 +17,7 @@ class OwnersController < ApplicationController
 
   def new
     @owner = Owner.new
+    @owner.build_user
   end
 
   def edit
@@ -24,20 +25,13 @@ class OwnersController < ApplicationController
 
   def create
     @owner = Owner.new(owner_params)
-    @user = User.new(user_params)
-    @user.owner!
-    if !@user.save
-      @owner.valid?
-      render action: 'new'
+    @owner.user.role = "owner" if @owner.user
+    if @owner.save
+      flash[:notice] = "Successfully created #{@owner.proper_name}."
+      redirect_to owner_path(@owner) 
     else
-      @owner.user_id = @user.id
-      if @owner.save
-        flash[:notice] = "Successfully created #{@owner.proper_name}."
-        redirect_to owner_path(@owner) 
-      else
-        render action: 'new'
-      end      
-    end
+      render action: 'new'
+    end      
   end
 
   def update
@@ -64,11 +58,15 @@ class OwnersController < ApplicationController
     end
 
     def owner_params
-      params.require(:owner).permit(:first_name, :last_name, :street, :city, :state, :zip, :phone, :email, :active, :username, :password, :password_confirmation)
+      params.require(:owner).permit(:first_name, :last_name, :street, :city, :state, :zip, :phone, :email, :active, user_attributes: [:username, :password, :password_confirmation])
     end
 
-    def user_params      
-      params.require(:owner).permit(:first_name, :last_name, :active, :username, :password, :password_confirmation)
-    end
+    # def owner_params
+    #   params.require(:owner).permit(:first_name, :last_name, :street, :city, :state, :zip, :phone, :email, :active, :username, :password, :password_confirmation)
+    # end
+
+    # def user_params      
+    #   params.require(:owner).permit(:first_name, :last_name, :active, :username, :password, :password_confirmation)
+    # end
 
 end
