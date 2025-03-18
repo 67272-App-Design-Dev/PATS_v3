@@ -16,6 +16,7 @@ class Owner < ApplicationRecord
   has_many :visits, through: :pets
   # has_many :notes, as: :notable
   belongs_to :user
+  accepts_nested_attributes_for :user, reject_if: ->(user) { user[:username].blank? }, allow_destroy: true
   
   
   # Scopes

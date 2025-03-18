@@ -19,9 +19,11 @@
           <div class="row">
             <div class="card-content">
               <span class="card-title"><%= section_2 %></span>
-              <div class="form-inputs">
-                <%= render partial: "#{fields2}", locals: { f: f } %>
-              </div>
+              <%= f.simple_fields_for(nested_obj_sym) do |f2| %>
+                <div class="form-inputs">
+                  <%= render partial: "#{fields2}", locals: { f2: f2 } %>
+                </div>
+              <% end %>
             </div>
           </div>    
         </div>              
