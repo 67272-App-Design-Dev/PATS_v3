@@ -5,7 +5,7 @@ class User < ApplicationRecord
   extend Activeable::ClassMethods
 
   # Use built-in rails support for password protection
-  has_secure_password
+  has_secure_password :password, reset_token: false
     
   # Relationships
   # has_many :notes

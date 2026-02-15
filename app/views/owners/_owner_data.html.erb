@@ -1,17 +1,16 @@
 <div class="card">
   <div class="card-content">
-    <h5><%= best_in_place @owner, :first_name, as: :input %> 
-        <%= best_in_place @owner, :last_name, as: :input %></h5><br />
+    <h5><%= @owner.first_name %> <%= @owner.last_name %></h5><br />
 
     <b>Home Address:&nbsp;&nbsp;</b><br>
-      <%= best_in_place @owner, :street, as: :input %><br>
-      <%= best_in_place @owner, :city, as: :input %>, <%= best_in_place @owner, :state, as: :input %> <%= best_in_place @owner, :zip, as: :input %><br /><br />
+      <%= @owner.street %><br>
+      <%= @owner.city %>, <%= @owner.state %> <%= @owner.zip %><br /><br />
 
     <b>Phone:&nbsp;&nbsp;</b><br>
-      <%= best_in_place @owner, :phone, as: :input, display_with: :number_to_phone %><br /><br />
+      <%= number_to_phone(@owner.phone) %><br /><br />
 
     <b>Email:&nbsp;&nbsp;</b><br>
-      <%= best_in_place @owner, :email, as: :input %><br /><br />
+      <%= @owner.email %><br /><br />
 
     <b>Username:&nbsp;&nbsp;</b><br>
       <%= @owner.user.active ? @owner.username : "n/a" %><br /><br />

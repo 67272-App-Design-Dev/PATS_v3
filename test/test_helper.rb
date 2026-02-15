@@ -1,7 +1,7 @@
 require 'simplecov'
 SimpleCov.start 'rails'
 ENV["RAILS_ENV"] = "test"
-require File.expand_path("../../config/environment", __FILE__)
+require_relative "../config/environment"
 require "rails/test_help"
 require "minitest"
 require 'minitest/rails'

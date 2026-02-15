@@ -5,8 +5,7 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= stylesheet_link_tag 'application', media: 'all' %>
-    <% javascript_include_tag 'application' %>
+    <%= stylesheet_link_tag 'application' %>
     <%= stylesheet_link_tag "https://fonts.googleapis.com/icon?family=Material+Icons" %>
     <%= stylesheet_link_tag "https://fonts.googleapis.com/css?family=Bitter|Josefin+Sans|Nunito|Varela+Round" %>
   </head>
@@ -34,8 +33,8 @@
         </div>
       </div>
     </div>
-    
-    <%= render :partial => "partials/footer" %> 
-    <%= javascript_include_tag 'application' %>   
+
+    <%= render :partial => "partials/footer" %>
+    <%= javascript_importmap_tags %>
   </body>
 </html>
