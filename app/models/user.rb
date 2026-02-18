@@ -5,7 +5,7 @@ class User < ApplicationRecord
   extend Activeable::ClassMethods
 
   # Use built-in rails support for password protection
-  has_secure_password :password, reset_token: false
+  has_secure_password
   # attr_accessor :password, :password_confirmation
   # include password_digesting method
   # include authenticate method
@@ -15,7 +15,7 @@ class User < ApplicationRecord
   has_one :owner
 
   # enums
-  enum :role, { vet: 1, assistant: 2, owner: 3}, scopes: true, default: :owner
+  enum :role, { vet: 1, assistant: 2, owner: 3}, scopes: true, default: :owner, suffix: true
   ROLES = [
     ['Vet', User.roles[:vet]],
     ['Assistant', User.roles[:assistant]],
