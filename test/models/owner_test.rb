@@ -5,6 +5,8 @@ class OwnerTest < ActiveSupport::TestCase
   # Relationship macros...
   should have_many(:pets)
   should have_many(:visits).through(:pets)
+
+  should accept_nested_attributes_for(:user)
   
   # Validation macros...
   should validate_presence_of(:first_name)
