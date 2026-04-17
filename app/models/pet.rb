@@ -40,7 +40,8 @@ class Pet < ApplicationRecord
   scope :males, -> { where(female: false) }
 
   # get all the pets for a particular owner
-  scope :for_owner, ->(owner_id) { where("owner_id = ?", owner_id) }
+  # scope :for_owner, ->(owner_id) { where("owner_id = ?", owner_id) }
+  scope :for_owner, ->(owner_id) { where("owner_id = #{owner_id}") }
   # get all the pets who are a particular animal type
   scope :by_animal, ->(animal_id) { where("animal_id = ?", animal_id) }
   # get all the pets born before a certain date
